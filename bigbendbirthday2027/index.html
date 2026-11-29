@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Big Bend Birthday 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root {
+  --paper: #f1e9da;
+  --stone: #d8c8ad;
+  --adobe: #a45a35;
+  --turq: #4f8a8b;
+  --ink: #2f2925;
+  --faded: #8a7a6a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Lora, Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: var(--adobe); }
+main { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+
+/* ---------- header ---------- */
+header {
+  position: relative;
+  height: 72vh; min-height: 420px; max-height: 720px;
+  background: url(photos/hero.jpg) center 60% / cover;
+  display: flex; align-items: flex-end; justify-content: center;
+  text-align: center;
+}
+header::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(transparent 35%, rgba(47,41,37,.75));
+}
+header::after { /* vintage fade on the photo */
+  content: ""; position: absolute; inset: 0;
+  background: rgba(241,233,218,.12); mix-blend-mode: soft-light;
+}
+.title { position: relative; z-index: 1; color: var(--paper); padding-bottom: 40px; }
+.title h1 {
+  font-family: Rokkitt, serif; font-weight: 700; text-transform: uppercase;
+  font-size: clamp(40px, 9vw, 76px); letter-spacing: .06em; line-height: 1; margin: 0;
+}
+.title .dates {
+  display: inline-block; margin-top: 14px; padding: 4px 16px;
+  border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone);
+  font-family: Rokkitt, serif; letter-spacing: .25em; text-transform: uppercase; font-size: 16px;
+}
+
+/* ---------- nav ---------- */
+nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--ink); text-align: center; padding: 10px 8px;
+}
+nav a {
+  display: inline-block; margin: 2px 10px;
+  font-family: Rokkitt, serif; font-size: 16px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--stone); text-decoration: none;
+}
+nav a:hover, nav a.active { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- sign-up sheet ---------- */
+.sheet {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 36px 0 0; padding: 16px 20px;
+  background: var(--turq); color: #fff; text-decoration: none;
+  border: 2px solid var(--ink); outline: 1px solid var(--turq); outline-offset: 3px;
+  transition: background .2s;
+}
+.sheet:hover { background: #3f7576; }
+.sheet strong { font-family: Rokkitt, serif; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; }
+.sheet span { font-size: 15px; opacity: .9; }
+
+/* ---------- headings ---------- */
+h2 {
+  font-family: Rokkitt, serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; font-size: 28px; color: var(--adobe);
+  margin: 64px 0 16px; scroll-margin-top: 60px;
+  display: flex; align-items: center; gap: 14px;
+}
+h2::after { content: ""; flex: 1; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); height: 3px; }
+
+
+
+
+/* ---------- photos as old prints ---------- */
+.print {
+  background: #fff; padding: 8px 8px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.print img { display: block; width: 100%; filter: sepia(.15) saturate(.9) contrast(.95); }
+.inline-photo { float: right; width: 42%; margin: 4px 0 12px 20px; transform: rotate(1.5deg); }
+@media (max-width: 600px) { .inline-photo { float: none; width: 100%; margin: 0 0 16px; transform: none; } }
+.clear { clear: both; }
+
+/* ---------- trail map ---------- */
+.map-wrap { display: grid; grid-template-columns: 1fr 240px; gap: 0; border: 2px solid var(--ink); background: #fff; }
+@media (max-width: 700px) { .map-wrap { grid-template-columns: 1fr; } }
+.map { height: 460px; }
+.map .leaflet-tile-pane { filter: sepia(.35) saturate(.8) brightness(1.03); }
+.trail-list { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow-y: auto; border-left: 2px solid var(--ink); }
+@media (max-width: 700px) { .trail-list { border-left: 0; border-top: 2px solid var(--ink); max-height: none; } }
+.trail-list h3 { margin: 0; padding: 8px 12px; font: 700 15px Rokkitt, serif; letter-spacing: .15em; text-transform: uppercase; color: #fff; }
+.trail-list ol { list-style: none; margin: 0; padding: 0; }
+.trail-list .day[hidden] { display: none; }
+.trail-list li { padding: 10px 12px; border-bottom: 1px solid var(--stone); cursor: pointer; font-size: 15px; line-height: 1.35; display: flex; gap: 10px; align-items: flex-start; }
+.trail-list li:hover, .trail-list li.on { background: var(--paper); }
+.trail-list li[hidden] { display: none; }
+.trail-list small { color: var(--faded); display: block; }
+.pin {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 13px Rokkitt, serif; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+.intro { margin-top: 40px; font-size: 19px; }
+.intro-photo { float: left; width: 46%; margin: 4px 24px 12px 0; transform: rotate(-1.5deg); }
+@media (max-width: 600px) { .intro-photo { float: none; width: 100%; margin: 0 0 16px; transform: none; } }
+.pin.home { background: var(--ink); font-size: 14px; }
+.leaflet-popup-content-wrapper { border-radius: 2px; font-family: Lora, serif; }
+.leaflet-popup-content { margin: 10px 12px; }
+.leaflet-popup-content b { font-family: Rokkitt, serif; font-size: 18px; letter-spacing: .05em; }
+.leaflet-popup-content img { width: 180px; display: block; margin-top: 6px; filter: sepia(.15); }
+.filters { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button {
+  font: 15px Rokkitt, serif; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+}
+.filters button.on { background: var(--ink); color: var(--paper); }
+.note { font-size: 14px; color: var(--faded); font-style: italic; }
+
+/* ---------- lists, details, tables ---------- */
+.lodging li { margin-bottom: 8px; }
+.links { columns: 2 260px; padding-left: 1.2em; }
+.links li { margin-bottom: 6px; }
+details { border-bottom: 1px dashed var(--faded); padding: 10px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; }
+summary::before { content: "+ "; color: var(--adobe); font-family: Rokkitt, serif; }
+details[open] summary::before { content: "– "; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 8px 4px; text-align: left; border-bottom: 1px solid var(--stone); }
+th { font-family: Rokkitt, serif; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 600; }
+
+/* ---------- gallery ---------- */
+.gallery { columns: 3 200px; column-gap: 14px; }
+.gallery .print { margin-bottom: 14px; break-inside: avoid; cursor: zoom-in; transition: transform .2s; }
+.gallery .print:hover { transform: rotate(-1deg) scale(1.02); }
+.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(30,26,23,.9); display: none; align-items: center; justify-content: center; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; border: 10px solid #fff; }
+.lightbox button { position: absolute; top: 50%; background: none; border: 0; color: #fff; font-size: 44px; cursor: pointer; padding: 20px; transform: translateY(-50%); }
+.lightbox .prev { left: 0; } .lightbox .next { right: 0; }
+
+.ph { color: var(--faded); }
+footer { text-align: center; padding: 40px 16px; font-family: Rokkitt, serif; letter-spacing: .3em; text-transform: uppercase; color: var(--faded); font-size: 14px; }
+
+/* ---------- fonts: Yellowtail title, Fraunces headings ---------- */
+:root { --tt: none; --h2tt: none; --tw: 400; --h2w: 900; --title: Yellowtail, cursive; --title-ls: 0; --h2f: Fraunces, serif; --h2-ls: .01em; --h2-size: 34px; }
+.title h1 { font-family: var(--title); letter-spacing: var(--title-ls); font-weight: var(--tw); text-transform: var(--tt); font-variation-settings: "SOFT" 100, "WONK" 1; }
+h2 { font-family: var(--h2f); letter-spacing: var(--h2-ls); font-size: var(--h2-size); font-weight: var(--h2w); text-transform: var(--h2tt); font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+/* =========== VIBE TOUCHES =========== */
+
+/* 1. neon title */
+@keyframes flicker { 0%,8%,12%,20%,100% { opacity: 1; } 10%,16% { opacity: .35; } }
+.neon .title h1 { color: #fff4e6; animation: flicker 1.6s 1 .3s;
+  text-shadow: 0 0 2px #fff, 0 0 10px #ffb08a, 0 0 22px #e8603a, 0 0 42px #e8603a, 0 0 70px rgba(232,96,58,.6); }
+
+/* 8. gig-poster itineraries */
+.gig #trail-list h3 { text-align: center; text-transform: none; font: 900 22px Fraunces, serif; letter-spacing: 0; padding: 10px; }
+.gig #trail-list h3::before { content: "★ "; } .gig #trail-list h3::after { content: " ★"; }
+.gig #trail-list li { justify-content: center; text-align: center; flex-direction: column; align-items: center; gap: 2px; }
+.gig #trail-list li .pin { display: none; }
+.gig #trail-list li > span:last-child { font: 700 16px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; }
+.gig #trail-list ol li:first-child > span:last-child { font: 900 21px Fraunces, serif; letter-spacing: 0; text-transform: none; }
+.gig #trail-list small { letter-spacing: .05em; text-transform: none; font-family: Lora, serif; }
+
+
+/* ---------- content blocks ---------- */
+main h3 { font: 800 23px Fraunces, serif; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--ink); margin: 40px 0 12px; scroll-margin-top: 60px; }
+.ideal li { margin-bottom: 8px; padding-left: 4px; }
+.ideal li::marker { font: 900 18px Fraunces, serif; color: var(--adobe); }
+mark.todo { background: #f6d77f; color: var(--ink); padding: 0 4px; border-radius: 3px; }
+.hikes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .hikes { grid-template-columns: 1fr; } }
+.hike { background: #fffaf1; border: 1px solid var(--stone); border-top: 6px solid var(--adobe); padding: 4px 20px 8px; font-size: 16px; }
+.hike h4 { font: 400 34px Yellowtail, cursive; color: var(--adobe); margin: 10px 0 0; }
+.hike .meta { font: 700 13px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); margin-top: 0; }
+.adventures li { margin-bottom: 10px; }
+.tag { display: inline-block; font: 700 11px/1.5 Rokkitt, serif; letter-spacing: .12em; text-transform: uppercase; border: 1px solid currentColor; padding: 0 5px; margin: 2px 2px 0; color: var(--faded); }
+.tag.x4 { color: #7a4e7e; }
+.grp-note { font: italic 14px Lora, serif; color: var(--faded); padding: 8px 12px; border-bottom: 1px solid var(--stone); text-align: center; }
+.gig #trail-list ol li:first-child > span:last-child { font: 700 16px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; }
+.gig #trail-list ol li.headline > span:last-child { font: 900 21px Fraunces, serif; letter-spacing: 0; text-transform: none; }
+.lineup { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+.lineup li { padding: 16px 0 6px; border-bottom: 1px dashed var(--faded); }
+.lineup .act { font: 900 26px Fraunces, serif; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--adobe); }
+.lineup .when { font: 700 13px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); margin-left: 8px; }
+.lineup p { margin: 6px 0 10px; }
+
+/* ---------- itinerary cards ---------- */
+.mode-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; font: 13px system-ui, sans-serif; color: var(--faded); }
+.mode-toggle button { font: 600 13px system-ui, sans-serif; padding: 6px 12px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 999px; }
+.mode-toggle button.on { background: var(--ink); color: var(--paper); }
+.overview, .static { position: relative; margin: 0 auto; }
+.overview img, .static img { display: block; width: 100%; }
+.overview svg, .static svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.overview { border: 2px solid var(--ink); }
+.itin { background: #fffaf1; border: 1px solid var(--stone); border-top: 6px solid var(--c); margin: 26px 0; padding: 4px 20px 14px; }
+.itin h4 { font: 400 36px Yellowtail, cursive; color: var(--c); margin: 10px 0 0; }
+.itin .meta { font: 700 13px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); margin: 0 0 8px; }
+.itin .desc { font-size: 16px; margin: 0 0 14px; }
+.itin-map { border: 1px solid var(--stone); margin-bottom: 14px; }
+.live { height: 400px; display: none; }
+.mode-live .live { display: block; }
+.mode-live .static { display: none; }
+.legend { display: none; gap: 14px; flex-wrap: wrap; padding: 6px 10px; font: 12px system-ui, sans-serif; color: var(--faded); border-top: 1px solid var(--stone); }
+.mode-live .legend { display: flex; }
+.legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; }
+.legend i.dash { background: repeating-linear-gradient(90deg, #8a7a6a 0 5px, transparent 5px 9px); }
+.legend i.park { height: 10px; background: rgba(143,191,134,.35); border: 2px solid #4d7a4f; }
+.stops { list-style: none; padding: 0; margin: 0; columns: 2 260px; column-gap: 24px; }
+.stops li { break-inside: avoid; display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed var(--stone); font-size: 16px; line-height: 1.35; }
+.stops .num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font: 700 14px/26px Rokkitt, serif; text-align: center; }
+.stops .num.opt { background: #fff; color: var(--c); box-shadow: inset 0 0 0 2px var(--c); }
+.stops b { font-weight: 600; }
+
+.stops small { display: block; color: var(--faded); font-size: 14px; margin-top: 2px; }
+.pill { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font: 700 11px/1.6 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #8a7a6a; }
+.pill.x4 { background: #7a4e7e; }
+.mode-live .pill.off { display: none; }
+.pill.off { background: transparent; color: var(--faded); box-shadow: inset 0 0 0 1px var(--faded); }
+.leaflet-container .live-pin { width: 28px; height: 28px; border-radius: 50%; color: #fff; font: 700 14px/24px Rokkitt, serif; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+
+/* ---------- v12 itinerary list ---------- */
+.stops .mi { color: var(--faded); font-weight: 400; white-space: nowrap; }
+.stops li.x4 b, .stops li.x4 .mi { color: #7a4e7e; }
+.stops li.x4 .num { background: #7a4e7e; }
+.stops li.x4 .num.opt { background: #fff; color: #7a4e7e; box-shadow: inset 0 0 0 2px #7a4e7e; }
+.map-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font: 13px system-ui, sans-serif; color: var(--faded); }
+.map-key span { display: inline-flex; align-items: center; gap: 6px; }
+.map-key svg { flex: none; }
+.print img { cursor: zoom-in; }
+.callout { background: #fffaf1; border-left: 5px solid var(--adobe); padding: 12px 16px; }
+#lodging h3:first-of-type { margin-top: 8px; }
+
+.static img, .overview img { filter: saturate(.7) contrast(.92) brightness(1.03); }
+.map .leaflet-tile-pane { filter: grayscale(.75) sepia(.12) contrast(.8) brightness(1.12) !important; }
+.drive-group { margin: 0; padding: 8px 12px 4px; font: 700 12px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); border-bottom: 1px solid var(--stone); background: var(--paper); }
+.dome-slot div { aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; background: var(--stone); color: var(--faded); font-style: italic; font-size: 15px; }
+#getting-there .map-wrap { grid-template-columns: 1fr; }
+#drive-list { max-height: none; border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+#drive-list .drive-col { border-right: 1px solid var(--stone); }
+#drive-list li { border-bottom: 0; padding: 6px 12px; }
+#drive-map { height: 470px; }
+
+.bullets li { margin-bottom: 6px; }
+.new { font-style: italic; }
+.new::after { content: "✦"; color: #7a4e7e; font-style: normal; font-size: .75em; vertical-align: super; margin-left: 2px; }
+.new-key .new { font-style: normal; font-weight: 600; }
+.new-key .new::after { content: none; }
+.new-key .new::before { content: "✦ "; color: #7a4e7e; }
+.new-key { margin: -4px 0 10px; font-size: 16px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.jump a { text-decoration: none; color: #fff; background: var(--c); padding: 6px 14px; border-radius: 999px; font: 700 14px Rokkitt, serif; letter-spacing: .1em; text-transform: uppercase; }
+.jump a:hover { filter: brightness(1.12); }
+.itin { scroll-margin-top: 70px; }
+.overview a { cursor: pointer; }
+.drive-label { background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.3); font: 600 12px Lora, serif; color: #2f2925; padding: 1px 6px; }
+.drive-label::before { display: none; }
+.park-label { color: #3f6e42; font-weight: 700; text-align: center; background: transparent; box-shadow: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+#drive-map .pin { width: 30px; height: 30px; font-size: 15px; }
+.hike-photo { margin: 6px 0 14px; transform: rotate(-1deg); }
+section, .itin, main h3 { scroll-margin-top: 80px; }
+.go { display: inline-block; margin-left: 6px; padding: 0 10px; border: 1.5px solid var(--adobe); border-radius: 999px; font: 700 12px/1.8 Rokkitt, serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--adobe); }
+.go:hover { background: var(--adobe); color: #fff; }
+#lodging ol { overflow: hidden; }
+.left-photo { float: left; width: 40%; margin: 4px 22px 12px 0; transform: rotate(-1.5deg); }
+@media (max-width: 600px) { .left-photo { float: none; width: 100%; margin: 0 0 16px; transform: none; } }
+</style>
+</head>
+<body class="neon gig">
+
+<header id="hero">
+  <div class="title">
+    <h1>Big Bend<br>Birthday</h1>
+    <div class="dates">Terlingua, TX · December 2027</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#getting-there">Getting There</a>
+  <a href="#lodging">Lodging</a>
+  <a href="#itineraries">Itineraries</a>
+  <a href="#evenings">Evenings</a>
+  <a href="#photos">Photos</a>
+</nav>
+
+<main>
+
+<div class="intro">
+  <div class="print intro-photo"><img src="photos/IMG_6333.jpg" alt="Me and my mom on top of the South Rim"></div>
+  <p>I&rsquo;m so excited to invite you to join me in Big Bend National Park for my 30th birthday! My Mom (Rachel) and I come here almost every December, and we are excited to share such a special place with y&rsquo;all. Thank you all for your incredible friendship &ndash; I am so grateful to have you in my life.</p>
+  <p>Big Bend is a big place (and is far away!), so I&rsquo;m using this website to outline some itinerary and transportation options that we can figure out as the trip gets closer. I anticipate people will split up on some days, for example if people want to do more scenic driving vs bigger hikes. For transportation and lodging, there is likewise a lot of flexibility for people who want to coordinate or be on their own. Feel free to come back to the Sign-Up sheet to update your status/thoughts at any time.</p>
+  <div class="clear"></div>
+</div>
+
+<div class="sheet">
+  <strong>Sign-up Sheet</strong>
+  <span style="color:#fff">Coming soon!</span>
+</div>
+
+<section id="getting-there">
+  <h2>Getting There</h2>
+  <div class="print inline-photo"><img src="photos/IMG_8198.jpg" alt=""></div>
+  <p>There are 3 airport options:</p>
+  <ol class="ideal">
+    <li><b>Alpine.</b> This is the closest (~1.5 hr drive from Terlingua) but might be expensive.</li>
+    <li><b>El Paso</b> (4.5 hr drive). More scenic than Midland. Stop for lunch in Marfa.</li>
+    <li><b>Midland</b> (4 hr drive, NOT cute. You&rsquo;ll get to see a LOT of oil wells.)</li>
+  </ol>
+  <ul class="bullets">
+    <li>I think I&rsquo;ll fly to El Paso and anyone who wants to coordinate with me can do so!</li>
+    <li>You could also do the long drive from Austin if you wanted to go there too.</li>
+    <li>If you have even more time, there are some other things to see in the general region such as McDonald Observatory, Marfa, Guadalupe Mountains National Park, and Carlsbad Caverns National Park, depending on where you are driving in from.</li>
+  </ul>
+  <div class="clear"></div>
+  <div class="map-wrap">
+    <div id="drive-map" class="map"></div>
+    <div class="trail-list" id="drive-list"></div>
+  </div>
+</section>
+
+<section id="lodging">
+  <h2>Lodging</h2>
+  <div class="print inline-photo"><img src="photos/DSCF0218.jpg" alt=""></div>
+  <h3>The Compound</h3>
+  <p>I am working on getting information for renting a 3-building compound for those who want to stay together indoors. This would be:</p>
+  <ul class="lodging">
+    <li>a 1-br stone miners cabin (pictured here)</li>
+    <li>a 2&ndash;3br (not sure) house</li>
+    <li>an airstream</li>
+  </ul>
+  <p>All in the same place and a 5 minute walk from &ldquo;downtown&rdquo; Terlingua.</p>
+  <div class="clear"></div>
+
+  <h3>Other Places in Terlingua</h3>
+  <p>People who don&rsquo;t fit here or decide to come past the date when this needs to be rented can stay at another place in Terlingua. There are many private rental options for people to sleep in:</p>
+  <ol class="ideal">
+    <li>tents</li>
+    <li>small cabins/airstreams, geodesic domes/blow up domes/teepees</li>
+    <li>hotel (I guess these exist in Terlingua? I&rsquo;d recommend a geodesic dome over a hotel in Terlingua, tbh)</li>
+    <li>a van or RV</li>
+  </ol>
+  <div class="print inline-photo"><img src="photos/bubbles.jpg" alt="A bubble dome in Terlingua"></div>
+  <p>Look for places that are walking distance to the ghost town / cemetery / Starlight.</p>
+  <div class="clear"></div>
+  <p class="callout">I would <strong>NOT</strong> recommend staying in Big Bend National Park because the campgrounds are at least 1 hr away from Terlingua ghost town and all food, so you might feel left out.</p>
+</section>
+
+<section id="itineraries">
+  <h2>Sample Day Itineraries</h2>
+  <p>I anticipate some people might want to drive more and others might want to hike more. As you will see, there are several itineraries that are possible if we have a 4-wheel drive, high clearance vehicle and someone to drive it confidently. Several of these excursions are ones I have never done before but would LOVE to do if people are interested! We could also rent a jeep in Terlingua for a day if people are excited but no one has the right car.</p>
+
+  <h3>My Ideal Trip</h3>
+  <p class="new-key"><span class="new">Things I have never done before but would be awesome!</span></p>
+  <ol class="ideal">
+    <li>Pick one day to do a big hike if people are up for it (<a href="#big-hikes">South Rim or Marufo Vega</a>). <a class="go" href="#big-hikes">See big hikes &rarr;</a></li>
+    <li>If anyone has a 4-wheel drive car and confidence, <span class="new">drive Black Gap Road to Mariscal Canyon</span>. I&rsquo;ve never done this before. It might be too intense. <a class="go" href="#day-mariscal-canyon-rim-trail">See itinerary &rarr;</a></li>
+    <li>Scenic drive and small hikes to Santa Elena Canyon. If anyone has a truck or 4 wheel drive vehicle, we can drive back along Old Maverick Road which is not too rough. <a class="go" href="#day-santa-elena-canyon">See itinerary &rarr;</a></li>
+    <li>If we didn&rsquo;t do Marufo Vega, then do a second lovely day of driving and small hikes to Boquillas Canyon. If someone has a good car, we could <span class="new">go to Ernst Tinaja</span> (another place I&rsquo;ve always wanted to go!). Otherwise, we could <span class="new">attempt the off-trail hike a ranger recommended</span> to me to get there! <a class="go" href="#day-boquillas-canyon">See itinerary &rarr;</a></li>
+    <li>Do a lovely day of scenic driving and hiking to Persimmon Gap to hike Dog Canyon and Devil&rsquo;s Den. Possibly <span class="new">try to find the oldest rocks a ranger recommended</span>. Then stay in Marathon and do a star party on the last night! <a class="go" href="#day-persimmon-gap">See itinerary &rarr;</a></li>
+</ol>
+
+    <h3 id="big-hikes">Options for Big Day Hikes</h3>
+  <div class="hikes">
+    <div class="hike">
+      <h4>South Rim</h4>
+      <p class="meta">12&ndash;14.5 miles · starts from Chisos Basin</p>
+      <p>Mom and I did this in 2024. It was a long day that made her knee hurt, but the views are amazing and it is high elevation, so always very cool weather.</p>
+      <p>If you are looking at maps, we recommend going up and down on the Laguna Meadows trail, not doing a loop with the Pinnacles trail (which is much steeper). Or at the very least, go up the Pinnacles trail and down the Laguna Meadows trail, but not the other way around.</p>
+      <p>There is the possibility to also summit Emory Peak if people wanted to. I have never done this before, and South Rim is enough for me for one day, but power to those who are interested!</p>
+      <div class="print hike-photo"><img src="photos/IMG_6352.jpg" alt="On the South Rim"></div>
+    </div>
+    <div class="hike">
+      <h4>Marufo Vega</h4>
+      <p class="meta">14 miles · starts near Boquillas Canyon</p>
+      <p>This is the most insane and epic trail I have ever done in my life. If we don&rsquo;t do it together this week, I will probably never do it again in my life lol.</p>
+      <p>The hike takes you along the US/Mexico border and you are looking out over the Rio Grande and the stunning Sierra del Carmen mountain ranges.</p>
+      <p>It is VERY remote and can be hot. It is deadly in summer. We would pack a LOT of water, start early, and try not to get lost (like Mom and I did and added several extra miles).</p>
+      <p>I&rsquo;d be stoked to do this with the right group, but no pressure at all, and it might be weather-dependent!</p>
+      <p>If you want the vibes of this area without hiking Marufo Vega, there is a cool canyon (which we found while lost&hellip;) that can be reached in just a mile or so. There&rsquo;s also the Ore Terminal Trail which we&rsquo;ve never taken to the end, but which gives the same vibe and can be hiked for a mile or two.</p>
+    </div>
+  </div>
+
+  <h3 id="sample-itineraries">Sample Itineraries</h3>
+  <div class="jump" id="jump"></div>
+  <p>Here are the general park areas:</p>
+  <div class="overview">
+    <img src="photos/maps/overview.jpg" alt="Official Big Bend National Park map with the itinerary areas circled">
+    <svg id="overview-svg" viewBox="0 0 1600 1427"></svg>
+  </div>
+  <div id="itin-cards"></div>
+
+</section>
+
+<section id="evenings">
+  <h2>Evenings</h2>
+  <div class="print inline-photo"><img src="photos/IMG_6510.jpg" alt="Star party"></div>
+  <ul class="bullets">
+    <li><b>The Starlight:</b> The O.G., most authentic Texas dancehall experience short of Gruene Hall. I&rsquo;ve actually never been here because we usually stay in the park. We&rsquo;ll be walking distance away and there will be music and two-stepping, I&rsquo;m sure!</li>
+    <li><b>The High Sierra Bar &amp; Grill:</b> Old timey bar and grill.</li>
+    <li><b>Cooking together at the compound!</b></li>
+    <li><b>Star Party in Marathon:</b> For anyone interested, on the last night, we can stay in Marathon, TX instead of Terlingua. If we drive up through Persimmon Gap (see that day&rsquo;s itinerary) it is on the way. That night, we can stay at the <a href="https://www.marathonmotel.com/skypark">Marathon Motel &amp; RV Park</a> and do a Star Party with Bill. Big Bend is known for its dark skies and Bill at <a href="https://darktexasskies.com/">Dark Texas Skies</a> is the freaking best.</li>
+  </ul>
+  <div class="clear"></div>
+</section>
+
+<section id="photos">
+  <h2>Photos</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+
+
+<div class="sheet" style="margin-top:64px"><strong>Sign-up Sheet</strong><span style="color:#fff">Coming soon!</span></div>
+
+</main>
+
+<footer>Terlingua · Texas · 2027</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Next">›</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ---------- shared map helpers ----------
+const TILES = 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png';
+const ATTR = '© OpenStreetMap contributors, SRTM | © OpenTopoMap';
+const pinIcon = (color, label) => L.divIcon({ className: '', html: `<div class="pin" style="background:${color}">${label}</div>`, iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14] });
+const popup = s => `<b>${s.name}</b>${s.info ? '<br>' + s.info : ''}${s.photo ? `<img src="photos/${s.photo}">` : ''}`;
+function newMap(id) {
+  const m = L.map(id, { scrollWheelZoom: false });
+  L.tileLayer(TILES, { maxZoom: 15, attribution: ATTR }).addTo(m);
+  return m;
+}
+function listItem(color, label, s, m, marker) {
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="pin" style="background:${color}">${label}</span><span>${s.name}<small>${s.info || ''}</small></span>`;
+  li.onclick = () => { m.flyTo(marker.getLatLng(), 11, { duration: .8 }); marker.openPopup(); };
+  return li;
+}
+
+// ---------- ITINERARY CARDS: edit this list ----------
+// at: [x, y] the place on that card's map image · badge: where its number sits (kept off the map's own labels)
+// trail: points traced along a hiking trail (solid colored line) · road: points along a 4x4 road (purple dots)
+// mi: round-trip miles, or "n/a" for quick stops · opt: optional (hollow number) · x4: needs 4WD / high clearance
+// star: highlight in the list · at: null = not on this map
+const itins = [
+  { title: "Santa Elena Canyon", color: "#2f7d7e", meta: "West side · scenic drive + small hikes",
+    desc: "Scenic drive and small hikes down the Ross Maxwell Scenic Drive. If anyone has a truck or 4 wheel drive vehicle, we can drive back along Old Maverick Road which is not too rough.",
+    img: "santa-elena.jpg", w: 1600, h: 930, stops: [
+    { name: "Sam Nail Ranch", mi: "n/a", opt: true, at: [1188, 167], badge: [1222, 160] },
+    { name: "Homer Wilson Ranch", mi: "n/a", opt: true, at: [1222, 463], badge: [1213, 494] },
+    { name: "Upper Burro Mesa Pouroff trail", mi: "3.6 mi", at: [1162, 395], badge: [1150, 428],
+      trail: [[1162,395],[1140,385],[1110,372],[1075,362],[1045,365]] },
+    { name: "Lower Burro Mesa Pouroff trail", mi: "1 mi", at: [1035, 368], badge: [995, 362],
+      trail: [[1035,370],[1018,372],[1004,378]] },
+    { name: "Mule Ears View Point", mi: "n/a", at: [907, 711], badge: [884, 738] },
+    { name: "Mule Ears trail", mi: "3.8 mi", opt: true, at: [907, 711], badge: [1056, 710],
+      trail: [[907,711],[940,722],[980,728],[1020,733],[1045,730]] },
+    { name: "Tuff Canyon", mi: "0.75 mi", at: [630, 790], badge: [598, 800], trail: [[628,780],[631,815]] },
+    { name: "Castolon visitor center / old ranch", mi: "n/a", at: [570, 875], badge: [543, 842] },
+    { name: "Santa Elena Canyon overlook & trail", mi: "1.7 mi", star: true, at: [150, 700], badge: [182, 730],
+      trail: [[155,700],[135,706],[112,712]] },
+    { name: "Old Maverick Road (stop at Luna’s Jacal)", mi: "13 mi drive", opt: true, x4: true, at: [482, 462], badge: [455, 350],
+      road: [[643,78],[600,110],[560,150],[525,190],[505,230],[495,280],[492,340],[492,400],[489,445],[470,470],[430,478],[380,470],[330,478],[290,500],[262,530],[245,580],[230,610],[205,640],[180,662],[168,690]] },
+  ]},
+  { title: "Persimmon Gap", color: "#a0482c", meta: "North entrance · scenic drive + hiking",
+    desc: "A lovely day of scenic driving and hiking up to the north entrance. If we do this on the last day, it’s on the way to Marathon: anyone interested can stay at the <a href='https://www.marathonmotel.com/skypark'>Marathon Motel &amp; RV Park</a> that night instead of Terlingua and do the <a href='#evenings'>star party</a> with Bill!",
+    img: "persimmon.jpg", w: 1170, h: 1600, stops: [
+    { name: "Fossil Discovery Exhibit", mi: "n/a", at: [733, 1472], badge: [690, 1476] },
+    { name: "Dog Canyon & Devil’s Den", mi: "4 mi Dog Canyon, or 5.6 mi total to also do Devil’s Den", star: true, info: "Can be done together. This is EXCELLENT. Devil’s Den isn’t marked on official trail maps.", at: [708, 392], badge: [892, 370],
+      trail: [[708,394],[740,387],[780,382],[820,377],[866,371]] },
+    { name: "Persimmon Gap Visitor Center", mi: "n/a", at: [555, 195], badge: [606, 202] },
+    { name: "Find the oldest rocks", mi: "~2 mi", opt: true, info: "Quick adventure tip from a ranger: “1 mile across the road from Persimmon Gap park headquarters is the oldest rocks in the park from the Ouachita orogeny.”", at: [640, 200], badge: [645, 165] },
+  ]},
+  { title: "Boquillas Canyon", color: "#b07a1e", meta: "East side · scenic drive + small hikes",
+    desc: "If we didn’t do Marufo Vega, a second lovely day of driving and small hikes on the east side of the park.",
+    img: "boquillas.jpg", w: 1600, h: 903, stops: [
+    { name: "Panther Junction Visitor Center", mi: "n/a", info: "Park store, gas", at: [78, 135], badge: [52, 168] },
+    { name: "Drive up to Chisos Basin", mi: "n/a", opt: true, at: null, info: "Not on this map" },
+    { name: "Ernst Tinaja by 4×4 (Old Ore Road)", sub: "a", mi: "1 mi", opt: true, x4: true, info: "Another place I’ve always wanted to go! If cars are good enough, we drive there.", at: [792, 428], badge: [842, 405],
+      road: [[888,652],[868,630],[855,608],[843,582],[832,555],[824,525],[815,498],[803,476],[790,460],[792,432]] },
+    { name: "Ernst Tinaja on foot (off-trail)", sub: "b", mi: "~3 mi each way?", opt: true, info: "Otherwise, we could attempt the off-trail hike a ranger recommended: park on the road between Dugout Wells and Rio Grande Village, walk 3 miles, look at the canyon, cross the dry river.", at: [655, 590], badge: [622, 622],
+      hike: [[655,590],[690,548],[728,505],[762,465],[788,436]] },
+    { name: "Hot Springs", mi: "1 mi", opt: true, info: "Theoretically a natural hot spring. I don’t think it has ever had water when we’ve been.", at: [826, 802], badge: [868, 800] },
+    { name: "Boquillas del Carmen, Mexico", mi: "n/a", opt: true, info: "I’ve never done this; it looks kinda boring lol", at: [1078, 722], badge: [1058, 698] },
+    { name: "Cool canyon near Marufo Vega / Ore Terminal Trail", mi: "1–2 mi", info: "A short hike to get a sense of the awesomeness of the desert", at: [1048, 690], badge: [985, 530],
+      trail: [[1048,688],[1051,650],[1040,612],[1026,577],[1016,545]] },
+    { name: "Boquillas Canyon", mi: "1.4 mi", star: true, at: [1122, 668], badge: [1186, 662],
+      trail: [[1120,668],[1140,655],[1155,640],[1165,625]] },
+  ]},
+  { title: "Chisos Basin", color: "#4f6b2c", meta: "The mountains · if there’s still time",
+    desc: "Fun fact: Big Bend is the only national park with a whole mountain range inside its borders! If there is still time and we didn’t hike the South Rim Trail, we go here.",
+    img: "chisos.jpg", w: 1600, h: 1024, stops: [
+    { name: "Window View (short overlook)", mi: "0.3 mi", info: "Option 1", at: [790, 392], badge: [748, 366] },
+    { name: "The Window Trail", mi: "5.6 mi", star: true, info: "Option 2", at: [532, 287], badge: [585, 268],
+      trail: [[790,340],[765,345],[740,341],[700,340],[655,336],[620,326],[595,314],[568,298],[545,290],[532,287]] },
+    { name: "South Rim (via Laguna Meadows)", mi: "12–14.5 mi", opt: true, info: "Option 3: get up early for the big one", at: [880, 740], badge: [960, 775],
+      trail: [[792,398],[772,420],[764,450],[766,480],[756,515],[740,555],[724,600],[722,645],[730,690],[755,725],[785,760],[820,768],[858,752],[890,728],[905,695]] },
+    { name: "Emory Peak", mi: "+2 mi add-on", opt: true, info: "Add-on we’ve never done", at: [757, 588], badge: [800, 608],
+      trail: [[757,588],[775,575],[800,560]] },
+  ]},
+  { title: "Mariscal Canyon Rim Trail?", color: "#7a4e7e", meta: "South side · 4×4 adventure · ???",
+    desc: "If anyone has a 4-wheel drive car and confidence (or we rent a jeep), we could drive the 4-wheel drive roads to the Mariscal Canyon Rim Trail! I’ve never been anywhere in the south part of the park (Black Gap Road, etc). It might be too intense.",
+    img: "mariscal.jpg", w: 1143, h: 1600, stops: [
+    { name: "Glenn Spring Road", mi: "?", x4: true, at: [548, 178], badge: [588, 228],
+      road: [[548,178],[545,215],[530,255],[475,268],[462,290],[458,360],[455,430],[456,500],[470,530],[495,560],[503,590]] },
+    { name: "Black Gap Road", mi: "?", x4: true, at: [503, 592], badge: [245, 835],
+      road: [[503,592],[480,615],[455,640],[425,685],[390,725],[355,765],[328,800],[312,850],[315,905],[322,970],[322,1000],[310,1060],[293,1110]] },
+    { name: "River Road to Talley", mi: "?", x4: true, at: [293, 1110], badge: [285, 1320],
+      road: [[293,1110],[310,1180],[328,1250],[345,1305],[385,1345],[412,1385],[425,1412]] },
+    { name: "Mariscal Canyon Rim Trail", mi: "?", star: true, at: [425, 1418], badge: [540, 1385],
+      trail: [[425,1418],[470,1425],[520,1435],[570,1440],[610,1425],[640,1400],[648,1370]] },
+  ]},
+];
+const X4 = '#7a4e7e';
+
+function labels(stops) { let n = 0; return stops.map(s => { if (!s.sub || s.sub === 'a') n++; return n + (s.sub || ''); }); }
+function drawMap(svg, stops, color) {
+  const INK = '#1f1a17';
+  const L_ = labels(stops);
+  let out = '';
+  stops.forEach(s => {
+    if (s.road) {
+      const pts = s.road.map(p => p.join(',')).join(' ');
+      out += `<polyline points="${pts}" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="${pts}" fill="none" stroke="${X4}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="${pts}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 14"/>`;
+    }
+    if (s.hike) {
+      const pts = s.hike.map(p => p.join(',')).join(' ');
+      out += `<polyline points="${pts}" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 14"/>
+              <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 14"/>`;
+    }
+    if (s.trail) {
+      const pts = s.trail.map(p => p.join(',')).join(' ');
+      out += `<polyline points="${pts}" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="${pts}" fill="none" stroke="${s.x4 ? X4 : color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  });
+  stops.forEach((s, i) => {
+    if (!s.at) return;
+    const c = s.x4 ? X4 : color;
+    if (!s.trail && !s.road && !s.hike) out += `<circle cx="${s.at[0]}" cy="${s.at[1]}" r="10" fill="${c}" stroke="${INK}" stroke-width="3.5"/>`;
+    const [x, y] = s.badge;
+    out += s.opt
+      ? `<circle cx="${x}" cy="${y}" r="30" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${c}" stroke-width="6"/>`
+      : `<circle cx="${x}" cy="${y}" r="30" fill="${c}" stroke="${INK}" stroke-width="4"/>`;
+    out += `<text x="${x}" y="${y + 11}" text-anchor="middle" font-family="Rokkitt, serif" font-weight="700" font-size="${L_[i].length > 1 ? 26 : 32}" fill="${s.opt ? INK : '#fff'}">${L_[i]}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+const keySvg = {
+  trail: c => `<svg width="28" height="12"><line x1="4" y1="6" x2="24" y2="6" stroke="#1f1a17" stroke-width="7" stroke-linecap="round"/><line x1="4" y1="6" x2="24" y2="6" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`,
+  road: `<svg width="28" height="12"><line x1="4" y1="6" x2="24" y2="6" stroke="#1f1a17" stroke-width="7" stroke-linecap="round"/><line x1="4" y1="6" x2="24" y2="6" stroke="${X4}" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="6" x2="24" y2="6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/></svg>`,
+  solid: c => `<svg width="18" height="18"><circle cx="9" cy="9" r="7.5" fill="${c}" stroke="#1f1a17" stroke-width="1.5"/></svg>`,
+  hollow: c => `<svg width="18" height="18"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1f1a17" stroke-width="1.5"/><circle cx="9" cy="9" r="5" fill="none" stroke="${c}" stroke-width="2"/></svg>`,
+};
+
+const cardsEl = document.getElementById('itin-cards');
+itins.forEach(it => {
+  const card = document.createElement('div');
+  card.className = 'itin';
+  card.id = 'day-' + it.title.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+  card.style.setProperty('--c', it.color);
+  document.getElementById('jump').insertAdjacentHTML('beforeend', `<a href="#${card.id}" style="--c:${it.color}">${it.title.replace(' Rim Trail', '')}</a>`);
+  const hasRoad = it.stops.some(s => s.road);
+  card.innerHTML = `
+    <h4>${it.title}</h4><p class="desc">${it.desc}</p>
+    <div class="itin-map">
+      <div class="static" style="max-width:${Math.round(600 * it.w / it.h)}px">
+        <img src="photos/maps/${it.img}" alt="Official park map, ${it.title} area">
+        <svg viewBox="0 0 ${it.w} ${it.h}"></svg>
+      </div>
+    </div>
+    <div class="map-key">
+      <span>${keySvg.trail(it.color)} Trail</span>
+      ${hasRoad ? `<span>${keySvg.road} 4×4 road</span>` : ''}
+      ${it.stops.some(s => s.hike) ? `<span><svg width="28" height="12"><line x1="3" y1="6" x2="25" y2="6" stroke="#1f1a17" stroke-width="6" stroke-dasharray="7 4"/><line x1="3" y1="6" x2="25" y2="6" stroke="${it.color}" stroke-width="3.5" stroke-dasharray="7 4"/></svg> Off-trail hike</span>` : ''}
+      <span>${keySvg.solid(it.color)} Planned stop</span>
+      <span>${keySvg.hollow(it.color)} Optional</span>
+    </div>
+    <ol class="stops">${(lb => it.stops.map((s, i) => `
+      <li class="${s.star ? 'headline' : ''} ${s.x4 ? 'x4' : ''}"><span class="num ${s.opt ? 'opt' : ''}">${lb[i]}</span>
+      <span><b>${s.name}</b> <span class="mi">(${s.mi})</span>${s.info ? `<small>${s.info}</small>` : ''}</span></li>`).join(''))(labels(it.stops))}
+    </ol>`;
+  cardsEl.appendChild(card);
+  drawMap(card.querySelector('.static svg'), it.stops, it.color);
+});
+
+// overview: circle each itinerary area on the full park map
+const ov = document.getElementById('overview-svg');
+[
+  { t: "Santa Elena", href: "day-santa-elena-canyon", c: "#2f7d7e", x: 520, y: 930, r: 150, lx: 400, ly: 1110 },
+  { t: "Chisos Basin", href: "day-chisos-basin", c: "#4f6b2c", x: 745, y: 850, r: 85, lx: 745, ly: 735 },
+  { t: "Boquillas", href: "day-boquillas-canyon", c: "#b07a1e", x: 1330, y: 900, r: 140, lx: 1330, ly: 1075 },
+  { t: "Persimmon Gap", href: "day-persimmon-gap", c: "#a0482c", x: 1000, y: 330, r: 180, lx: 1000, ly: 110 },
+  { t: "Mariscal?", href: "day-mariscal-canyon-rim-trail", c: "#7a4e7e", x: 1074, y: 1300, r: 110, lx: 1074, ly: 1170 },
+].forEach(a => ov.insertAdjacentHTML('beforeend', `<a href="#${a.href}">
+  <circle cx="${a.x}" cy="${a.y}" r="${a.r}" fill="${a.c}" fill-opacity=".14" stroke="${a.c}" stroke-width="8"/>
+  <text x="${a.lx}" y="${a.ly}" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="54" fill="${a.c}" stroke="#fff" stroke-width="10" paint-order="stroke">${a.t}</text></a>`));
+ov.insertAdjacentHTML('beforeend', `<circle cx="292" cy="730" r="26" fill="#2f2925" stroke="#fff" stroke-width="5"/>
+  <text x="292" y="742" text-anchor="middle" font-size="32" fill="#fff">★</text>
+  <text x="292" y="690" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="44" fill="#2f2925" stroke="#fff" stroke-width="9" paint-order="stroke">Home base</text>`);
+
+// ---------- DRIVE: edit this list ----------
+const routes = [
+  { name: "From El Paso", color: "#2f7d7e", line: [
+    [31.807,-106.378],[31.60,-106.20],[31.40,-105.95],[31.17,-105.36],[31.04,-104.83],
+    [30.80,-104.70],[30.603,-104.517],[30.59,-104.49],[30.45,-104.25],[30.309,-104.021],
+    [30.33,-103.85],[30.358,-103.661],[30.10,-103.55],[29.80,-103.52],[29.55,-103.50],[29.33,-103.52],[29.3207,-103.6157]] },
+  { name: "From Midland", color: "#a0482c", line: [
+    [31.9425,-102.2019],[31.85,-102.37],[31.60,-102.36],[31.397,-102.350],[31.10,-102.60],[30.894,-102.879],
+    [30.70,-103.10],[30.52,-103.35],[30.40,-103.55],[30.358,-103.661]] },
+  { name: "From Alpine", color: "#b07a1e", line: [[30.3842,-103.6836],[30.358,-103.661]] },
+  { name: "From Austin", color: "#4a6fa5", line: [
+    [30.2672,-97.7431],[30.24,-98.30],[30.275,-98.872],[30.40,-99.40],[30.489,-99.772],[30.567,-100.643],[30.711,-101.200],
+    [30.80,-101.90],[30.894,-102.879],[30.60,-103.05],[30.207,-103.243],[29.90,-103.20],[29.659,-103.172],[29.50,-103.18],
+    [29.3275,-103.206],[29.30,-103.40],[29.32,-103.52],[29.3207,-103.6157]] },
+];
+const driveStops = [
+  { group: "Airports" },
+  { name: "Alpine (~1.5 hr)", short: "Alpine airport", dir: "right", lat: 30.3842, lng: -103.6836, color: "#b07a1e", label: "A" },
+  { name: "El Paso (4.5 hr)", short: "El Paso", lat: 31.8070, lng: -106.3780, color: "#2f7d7e", label: "E" },
+  { name: "Midland (4 hr)", short: "Midland", dir: "bottom", lat: 31.9425, lng: -102.2019, color: "#a0482c", label: "M" },
+  { group: "Road trip" },
+  { name: "Austin (7.5 hr)", short: "Austin", dir: "left", lat: 30.2672, lng: -97.7431, color: "#4a6fa5", label: "★" },
+  { group: "Along the way" },
+  { name: "Marfa", dir: "left", lat: 30.3094, lng: -104.0206, color: "#2f7d7e", label: "1" },
+  { group: "Destination" },
+  { name: "Terlingua", dir: "left", lat: 29.3207, lng: -103.6157, color: "#2f2925", label: "★" },
+  { group: "If you have more time" },
+  { name: "Marfa", noPin: true, lat: 30.3094, lng: -104.0206, color: "#7a6a5a", label: "1", opt: true },
+  { name: "McDonald Observatory", dir: "left", lat: 30.6797, lng: -104.0247, color: "#7a6a5a", label: "2", opt: true },
+  { name: "Guadalupe Mountains National Park", dir: "top", lat: 31.8913, lng: -104.8605, color: "#7a6a5a", label: "3", opt: true },
+  { name: "Carlsbad Caverns National Park", dir: "right", lat: 32.1752, lng: -104.4440, color: "#7a6a5a", label: "4", opt: true },
+];
+const PARK = {"type": "Polygon", "coordinates": [[[-103.1815, 29.6512], [-103.1816, 29.6659], [-103.1733, 29.6659], [-103.1737, 29.6805], [-103.157, 29.6807], [-103.1566, 29.6662], [-103.1399, 29.6661], [-103.1395, 29.6513], [-103.1229, 29.6514], [-103.1225, 29.6369], [-103.1058, 29.637], [-103.1059, 29.6225], [-103.0896, 29.6226], [-103.0893, 29.608], [-103.0565, 29.6081], [-103.0562, 29.5937], [-103.0397, 29.5942], [-103.0372, 29.5362], [-103.0206, 29.5367], [-103.0198, 29.5222], [-103.0031, 29.5228], [-103.0002, 29.4519], [-102.9834, 29.4524], [-102.9824, 29.4236], [-102.949, 29.4246], [-102.9485, 29.4102], [-102.9154, 29.4111], [-102.9147, 29.3949], [-102.8649, 29.3965], [-102.8645, 29.384], [-102.8697, 29.3838], [-102.8695, 29.3763], [-102.8414, 29.3771], [-102.8451, 29.3744], [-102.8455, 29.3651], [-102.8394, 29.3595], [-102.861, 29.3513], [-102.877, 29.3548], [-102.8835, 29.3496], [-102.8801, 29.3377], [-102.8873, 29.3117], [-102.8932, 29.309], [-102.8882, 29.293], [-102.8898, 29.2887], [-102.9036, 29.2783], [-102.8993, 29.2694], [-102.9063, 29.2623], [-102.9041, 29.2553], [-102.8965, 29.2541], [-102.8876, 29.2458], [-102.8804, 29.2461], [-102.8718, 29.2418], [-102.8675, 29.2237], [-102.8787, 29.2136], [-102.8956, 29.2085], [-102.9085, 29.2197], [-102.9125, 29.2193], [-102.9163, 29.2139], [-102.9133, 29.2023], [-102.9192, 29.1992], [-102.9178, 29.1905], [-102.9322, 29.1947], [-102.9387, 29.1883], [-102.9448, 29.191], [-102.9442, 29.1859], [-102.9504, 29.1794], [-102.9506, 29.1732], [-102.9552, 29.1782], [-102.9766, 29.1865], [-102.9901, 29.1835], [-102.9966, 29.1784], [-102.996, 29.1607], [-103.0025, 29.15], [-103.0081, 29.1483], [-103.0088, 29.1375], [-103.0159, 29.135], [-103.015, 29.1278], [-103.0209, 29.1258], [-103.0277, 29.1158], [-103.038, 29.1142], [-103.0331, 29.1074], [-103.0339, 29.1009], [-103.045, 29.0953], [-103.0543, 29.1009], [-103.0644, 29.0915], [-103.0692, 29.0936], [-103.0774, 29.0912], [-103.0803, 29.088], [-103.077, 29.0759], [-103.0874, 29.0673], [-103.0859, 29.0539], [-103.0915, 29.055], [-103.0939, 29.0651], [-103.1015, 29.0594], [-103.101, 29.0497], [-103.1067, 29.0386], [-103.0981, 29.0258], [-103.1173, 29.0004], [-103.1139, 28.9886], [-103.1159, 28.9848], [-103.1266, 28.9821], [-103.1351, 28.9836], [-103.1537, 28.9716], [-103.1641, 28.9721], [-103.1661, 28.9783], [-103.1725, 28.9808], [-103.1756, 28.9785], [-103.1813, 28.9831], [-103.2142, 28.9878], [-103.2205, 28.9833], [-103.2277, 28.9917], [-103.2369, 28.982], [-103.249, 28.9806], [-103.2534, 28.9873], [-103.2679, 28.9962], [-103.2736, 28.9825], [-103.2766, 28.9798], [-103.2815, 28.981], [-103.2865, 29.0011], [-103.2987, 29.0078], [-103.3076, 29.0074], [-103.3105, 29.01], [-103.308, 29.0248], [-103.3144, 29.0261], [-103.3264, 29.0163], [-103.339, 29.0203], [-103.342, 29.0284], [-103.3369, 29.0272], [-103.3274, 29.0323], [-103.3272, 29.039], [-103.3306, 29.0431], [-103.3438, 29.0451], [-103.3526, 29.0236], [-103.3604, 29.0182], [-103.3808, 29.0242], [-103.3867, 29.0215], [-103.3879, 29.0335], [-103.3925, 29.035], [-103.4004, 29.0311], [-103.4047, 29.0391], [-103.4157, 29.0379], [-103.428, 29.0494], [-103.432, 29.0485], [-103.4348, 29.0578], [-103.4408, 29.0578], [-103.4476, 29.0627], [-103.4498, 29.0724], [-103.4609, 29.0727], [-103.4604, 29.0683], [-103.4705, 29.0663], [-103.474, 29.0701], [-103.4699, 29.0851], [-103.476, 29.0875], [-103.4748, 29.0907], [-103.4837, 29.0935], [-103.4944, 29.1086], [-103.4995, 29.1069], [-103.5, 29.1154], [-103.5061, 29.1153], [-103.5126, 29.1215], [-103.5239, 29.1212], [-103.5244, 29.1372], [-103.5398, 29.1463], [-103.5509, 29.1438], [-103.5531, 29.1482], [-103.5501, 29.1546], [-103.5537, 29.1581], [-103.5619, 29.1545], [-103.5722, 29.1548], [-103.5784, 29.1495], [-103.5935, 29.15], [-103.6095, 29.1656], [-103.628, 29.1632], [-103.6336, 29.1587], [-103.6407, 29.1613], [-103.6512, 29.1569], [-103.6509, 29.1611], [-103.6594, 29.1708], [-103.6892, 29.1785], [-103.6968, 29.177], [-103.7047, 29.185], [-103.7125, 29.1854], [-103.7184, 29.1808], [-103.7251, 29.192], [-103.7426, 29.2087], [-103.7424, 29.2218], [-103.7573, 29.2207], [-103.7542, 29.2269], [-103.7595, 29.2337], [-103.7683, 29.2278], [-103.7697, 29.2206], [-103.7768, 29.2204], [-103.7819, 29.2267], [-103.7811, 29.2426], [-103.7702, 29.2428], [-103.7705, 29.2557], [-103.7622, 29.2559], [-103.7621, 29.2506], [-103.7475, 29.2518], [-103.7473, 29.2457], [-103.6622, 29.2489], [-103.6678, 29.2428], [-103.6294, 29.2157], [-103.6191, 29.227], [-103.6064, 29.218], [-103.5958, 29.2295], [-103.5837, 29.2207], [-103.5517, 29.2536], [-103.5495, 29.2521], [-103.5496, 29.2579], [-103.5385, 29.2581], [-103.5398, 29.3012], [-103.5056, 29.3015], [-103.5073, 29.3454], [-103.4577, 29.3465], [-103.4578, 29.3758], [-103.4412, 29.3761], [-103.4416, 29.3906], [-103.4255, 29.3907], [-103.4262, 29.4051], [-103.3928, 29.4057], [-103.3931, 29.4203], [-103.2885, 29.4235], [-103.291, 29.4668], [-103.2552, 29.4676], [-103.2555, 29.4759], [-103.2523, 29.476], [-103.2532, 29.5195], [-103.2693, 29.5194], [-103.2693, 29.5117], [-103.2726, 29.512], [-103.2911, 29.5235], [-103.319, 29.5304], [-103.3191, 29.534], [-103.3357, 29.5335], [-103.3372, 29.5834], [-103.3428, 29.6054], [-103.3416, 29.6168], [-103.3383, 29.6207], [-103.3217, 29.621], [-103.3053, 29.6361], [-103.3065, 29.6944], [-103.2411, 29.6949], [-103.2406, 29.6801], [-103.2239, 29.6802], [-103.2235, 29.6657], [-103.19, 29.6658], [-103.1895, 29.6512], [-103.1815, 29.6512]]]};
+const drive = newMap('drive-map');
+drive.setView([30.6, -104.3], 7);
+drive.options.zoomSnap = 0.25;
+L.geoJSON(PARK, { style: { color: '#3f6e42', weight: 3, fillColor: '#8fbf86', fillOpacity: .3 } }).addTo(drive)
+;
+L.tooltip({ permanent: true, direction: 'center', className: 'drive-label park-label' }).setLatLng([29.22, -103.12]).setContent('Big Bend<br>National Park').addTo(drive);
+const driveBounds = L.latLngBounds([]);
+routes.forEach(r => { L.polyline(r.line, { color: '#fff', weight: 9, opacity: .9 }).addTo(drive); L.polyline(r.line, { color: r.color, weight: 5 }).addTo(drive); r.line.forEach(p => driveBounds.extend(p)); });
+const driveList = document.getElementById('drive-list');
+let curList;
+driveStops.forEach(s => {
+  if (s.group) {
+    const col = document.createElement('div'); col.className = 'drive-col';
+    col.innerHTML = `<h4 class="drive-group">${s.group}</h4>`;
+    curList = document.createElement('ol'); col.appendChild(curList); driveList.appendChild(col); return;
+  }
+  const html = s.opt ? `<div class="pin" style="background:#fff;color:${s.color};border:2px solid ${s.color}">${s.label}</div>`
+                     : `<div class="pin" style="background:${s.color}">${s.label}</div>`;
+  const mk = s.noPin ? L.marker([s.lat, s.lng], { opacity: 0, interactive: false }) : L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16] }) }).addTo(drive).bindPopup(popup(s))
+    .bindTooltip(s.short || s.name, { permanent: !s.opt && !s.hover, direction: s.dir || 'right', offset: s.off || (s.dir === 'left' ? [-14, 0] : s.dir === 'top' ? [0, -14] : s.dir === 'bottom' ? [0, 14] : [14, 0]), className: 'drive-label' });
+  const li = listItem(s.color, s.label, s, drive, mk);
+  if (s.opt) li.querySelector('.pin').style.cssText = `background:#fff;color:${s.color};border:2px solid ${s.color}`;
+  curList.appendChild(li);
+  driveBounds.extend([s.lat, s.lng]);
+});
+drive.invalidateSize();
+drive.fitBounds(driveBounds, { padding: [24, 24] });
+
+// ---------- GALLERY: edit this list ----------
+const photos = ["DSCF0084", "DSCF0148", "DSCF0171", "DSCF0187", "DSCF0208", "DSCF0248", "DSCF0258", "DSCF0283", "DSCF0287", "DSCF0302", "DSCF0336", "DSCF0413", "DSCF0427", "DSCF0437", "DSCF0448", "DSCF0465", "DSCF0476", "DSCF0508", "DSCF0532", "DSCF0547", "IMG_0332", "IMG_0438", "IMG_0450", "IMG_0474", "IMG_0505", "IMG_0608", "IMG_0621", "IMG_0634", "IMG_6280", "IMG_6304", "IMG_6439", "IMG_6450", "IMG_6474", "IMG_6496", "IMG_8215"];
+const gal = document.getElementById('gallery');
+photos.forEach((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'print';
+  d.innerHTML = `<img src="photos/${p}.jpg" alt="" loading="lazy">`;
+  d.onclick = () => openLb(i);
+  gal.appendChild(d);
+});
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+let cur = 0;
+function openLb(i) { cur = (i + photos.length) % photos.length; lbImg.src = `photos/${photos[cur]}.jpg`; lb.classList.add('open'); }
+document.querySelectorAll('.intro-photo img, .inline-photo img').forEach(img => img.onclick = () => {
+  lbImg.src = img.src; lb.classList.add('open'); cur = -1;
+});
+lb.onclick = e => { if (e.target === lb || e.target === lbImg) lb.classList.remove('open'); };
+lb.querySelector('.prev').onclick = () => openLb(cur - 1);
+lb.querySelector('.next').onclick = () => openLb(cur + 1);
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowLeft') openLb(cur - 1);
+  if (e.key === 'ArrowRight') openLb(cur + 1);
+});
+
+// ---------- fade-in + nav highlight ----------
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .08 });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+const links = document.querySelectorAll('nav a');
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section').forEach(s => spy.observe(s));
+</script>
+<script>
+// highway shields layer for the drive map
+const shieldSvg = {
+  I:  n => `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M3 3h28c1 11-3 21-14 28C6 24 2 14 3 3z" fill="#1d4f9c" stroke="#fff" stroke-width="2"/><path d="M3.2 3h27.6l-.4 7H3.6z" fill="#c8102e"/><text x="17" y="24" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">${n}</text></svg>`,
+  US: n => `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M4 4c4 1 9 1 13-2 4 3 9 3 13 2 2 9 0 20-13 28C4 24 2 13 4 4z" fill="#fff" stroke="#111" stroke-width="2"/><text x="17" y="22" font-size="12" font-weight="700" fill="#111" text-anchor="middle" font-family="Arial,sans-serif">${n}</text></svg>`,
+  TX: n => `<svg width="42" height="28" viewBox="0 0 42 28"><rect x="1" y="1" width="40" height="26" rx="3" fill="#fff" stroke="#111" stroke-width="2"/><text x="21" y="10" font-size="6" font-weight="700" fill="#111" text-anchor="middle" font-family="Arial,sans-serif">TEXAS</text><text x="21" y="22" font-size="11" font-weight="700" fill="#111" text-anchor="middle" font-family="Arial,sans-serif">${n}</text></svg>`,
+};
+const shieldLayer = L.layerGroup([
+  [31.45, -106.02, 'I', 10], [30.80, -104.70, 'US', 90], [29.85, -103.52, 'TX', 118],
+].map(([lat, lng, t, n]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: '', html: shieldSvg[t](n), iconSize: t === 'TX' ? [42, 28] : [34, 34], iconAnchor: t === 'TX' ? [21, 14] : [17, 17] }) })));
+
+shieldLayer.addTo(drive);
+</script>
+</body>
+</html>
