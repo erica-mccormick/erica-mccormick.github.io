@@ -284,7 +284,9 @@ mark.todo { background: #f6d77f; color: var(--ink); padding: 0 4px; border-radiu
 .new-key .new::after { content: none; }
 .new-key .new::before { content: "✦ "; color: #7a4e7e; }
 .new-key { margin: -4px 0 10px; font-size: 16px; }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.jump { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px; margin: 0 0 16px; }
+@media (max-width: 600px) { .jump { display: flex; flex-wrap: wrap; } }
+.jump a { text-align: center; }
 .jump a { text-decoration: none; color: #fff; background: var(--c); padding: 6px 14px; border-radius: 999px; font: 700 14px Rokkitt, serif; letter-spacing: .1em; text-transform: uppercase; }
 .jump a:hover { filter: brightness(1.12); }
 .itin { scroll-margin-top: 70px; }
@@ -390,7 +392,7 @@ section, .itin, main h3 { scroll-margin-top: 80px; }
     <li>Pick one day to do a big hike if people are up for it (<a href="#big-hikes">South Rim or Marufo Vega</a>). <a class="go" href="#big-hikes">See big hikes &rarr;</a></li>
     <li>If anyone has a 4-wheel drive car and confidence, <span class="new">drive Black Gap Road to Mariscal Canyon</span>. I&rsquo;ve never done this before. It might be too intense. <a class="go" href="#day-mariscal-canyon-rim-trail">See itinerary &rarr;</a></li>
     <li>Scenic drive and small hikes to Santa Elena Canyon. If anyone has a truck or 4 wheel drive vehicle, we can drive back along Old Maverick Road which is not too rough. <a class="go" href="#day-santa-elena-canyon">See itinerary &rarr;</a></li>
-    <li>If we didn&rsquo;t do Marufo Vega, then do a second lovely day of driving and small hikes to Boquillas Canyon. If someone has a good car, we could <span class="new">go to Ernst Tinaja</span> (another place I&rsquo;ve always wanted to go!). Otherwise, we could <span class="new">attempt the off-trail hike a ranger recommended</span> to me to get there! <a class="go" href="#day-boquillas-canyon">See itinerary &rarr;</a></li>
+    <li>If we didn&rsquo;t do Marufo Vega, then do a second lovely day of driving and small hikes to Boquillas Canyon. If someone has a good car, we could <span class="new">go to Ernst Tinaja</span> (another place I&rsquo;ve always wanted to go!). Otherwise, we could <span class="new">attempt the off-trail hike a ranger recommended</span> to get there! <a class="go" href="#day-boquillas-canyon">See itinerary &rarr;</a></li>
     <li>Do a lovely day of scenic driving and hiking to Persimmon Gap to hike Dog Canyon and Devil&rsquo;s Den. Possibly <span class="new">try to find the oldest rocks a ranger recommended</span>. Then stay in Marathon and do a star party on the last night! <a class="go" href="#day-persimmon-gap">See itinerary &rarr;</a></li>
 </ol>
 
@@ -399,7 +401,7 @@ section, .itin, main h3 { scroll-margin-top: 80px; }
     <div class="hike">
       <h4>South Rim</h4>
       <p class="meta">12&ndash;14.5 miles · starts from Chisos Basin</p>
-      <p>Mom and I did this in 2024. It was a long day that made her knee hurt, but the views are amazing and it is high elevation, so always very cool weather.</p>
+      <p>Mom and I did this in 2024. The views are amazing and it is high elevation, so always very cool weather.</p>
       <p>If you are looking at maps, we recommend going up and down on the Laguna Meadows trail, not doing a loop with the Pinnacles trail (which is much steeper). Or at the very least, go up the Pinnacles trail and down the Laguna Meadows trail, but not the other way around.</p>
       <p>There is the possibility to also summit Emory Peak if people wanted to. I have never done this before, and South Rim is enough for me for one day, but power to those who are interested!</p>
       <div class="print hike-photo"><img src="photos/IMG_6332.jpg" alt="On top of the South Rim"></div>
