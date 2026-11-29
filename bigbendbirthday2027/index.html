@@ -269,8 +269,11 @@ mark.todo { background: #f6d77f; color: var(--ink); padding: 0 4px; border-radiu
 .drive-group { margin: 0; padding: 8px 12px 4px; font: 700 12px Rokkitt, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); border-bottom: 1px solid var(--stone); background: var(--paper); }
 .dome-slot div { aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; background: var(--stone); color: var(--faded); font-style: italic; font-size: 15px; }
 #getting-there .map-wrap { grid-template-columns: 1fr; }
-#drive-list { max-height: none; border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+#drive-list { max-height: none; border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 600px) { #drive-list { grid-template-columns: 1fr; } }
 #drive-list .drive-col { border-right: 1px solid var(--stone); }
+#drive-list .drive-col:last-child { border-right: 0; }
+#drive-list .drive-col h4 + ol + h4, #drive-list .drive-col ol + h4 { border-top: 1px solid var(--stone); }
 #drive-list li { border-bottom: 0; padding: 6px 12px; }
 #drive-map { height: 470px; }
 
@@ -372,7 +375,6 @@ section, .itin, main h3 { scroll-margin-top: 80px; }
     <li>hotel (I guess these exist in Terlingua? I&rsquo;d recommend a geodesic dome over a hotel in Terlingua, tbh)</li>
     <li>a van or RV</li>
   </ol>
-  <div class="print inline-photo"><img src="photos/bubbles.jpg" alt="A bubble dome in Terlingua"></div>
   <p>Look for places that are walking distance to the ghost town / cemetery / Starlight.</p>
   <div class="clear"></div>
   <p class="callout">I would <strong>NOT</strong> recommend staying in Big Bend National Park because the campgrounds are at least 1 hr away from Terlingua ghost town and all food, so you might feel left out.</p>
@@ -400,7 +402,6 @@ section, .itin, main h3 { scroll-margin-top: 80px; }
       <p>Mom and I did this in 2024. It was a long day that made her knee hurt, but the views are amazing and it is high elevation, so always very cool weather.</p>
       <p>If you are looking at maps, we recommend going up and down on the Laguna Meadows trail, not doing a loop with the Pinnacles trail (which is much steeper). Or at the very least, go up the Pinnacles trail and down the Laguna Meadows trail, but not the other way around.</p>
       <p>There is the possibility to also summit Emory Peak if people wanted to. I have never done this before, and South Rim is enough for me for one day, but power to those who are interested!</p>
-      <div class="print hike-photo"><img src="photos/IMG_6352.jpg" alt="On the South Rim"></div>
     </div>
     <div class="hike">
       <h4>Marufo Vega</h4>
@@ -655,17 +656,17 @@ const routes = [
     [29.3275,-103.206],[29.30,-103.40],[29.32,-103.52],[29.3207,-103.6157]] },
 ];
 const driveStops = [
-  { group: "Airports" },
+  { group: "Airports", col: 1 },
   { name: "Alpine (~1.5 hr)", short: "Alpine airport", dir: "right", lat: 30.3842, lng: -103.6836, color: "#b07a1e", label: "A" },
   { name: "El Paso (4.5 hr)", short: "El Paso", lat: 31.8070, lng: -106.3780, color: "#2f7d7e", label: "E" },
   { name: "Midland (4 hr)", short: "Midland", dir: "bottom", lat: 31.9425, lng: -102.2019, color: "#a0482c", label: "M" },
-  { group: "Road trip" },
-  { name: "Austin (7.5 hr)", short: "Austin", dir: "left", lat: 30.2672, lng: -97.7431, color: "#4a6fa5", label: "★" },
-  { group: "Along the way" },
-  { name: "Marfa", dir: "left", lat: 30.3094, lng: -104.0206, color: "#2f7d7e", label: "1" },
-  { group: "Destination" },
+  { group: "Destination", col: 1 },
   { name: "Terlingua", dir: "left", lat: 29.3207, lng: -103.6157, color: "#2f2925", label: "★" },
-  { group: "If you have more time" },
+  { group: "Road trip", col: 2 },
+  { name: "Austin (7.5 hr)", short: "Austin", dir: "left", lat: 30.2672, lng: -97.7431, color: "#4a6fa5", label: "★" },
+  { group: "Along the way", col: 2 },
+  { name: "Marfa", dir: "left", lat: 30.3094, lng: -104.0206, color: "#2f7d7e", label: "1" },
+  { group: "If you have more time", col: 3 },
   { name: "Marfa", noPin: true, lat: 30.3094, lng: -104.0206, color: "#7a6a5a", label: "1", opt: true },
   { name: "McDonald Observatory", dir: "left", lat: 30.6797, lng: -104.0247, color: "#7a6a5a", label: "2", opt: true },
   { name: "Guadalupe Mountains National Park", dir: "top", lat: 31.8913, lng: -104.8605, color: "#7a6a5a", label: "3", opt: true },
@@ -684,9 +685,10 @@ const driveList = document.getElementById('drive-list');
 let curList;
 driveStops.forEach(s => {
   if (s.group) {
-    const col = document.createElement('div'); col.className = 'drive-col';
-    col.innerHTML = `<h4 class="drive-group">${s.group}</h4>`;
-    curList = document.createElement('ol'); col.appendChild(curList); driveList.appendChild(col); return;
+    let col = driveList.querySelector(`.drive-col[data-col="${s.col}"]`);
+    if (!col) { col = document.createElement('div'); col.className = 'drive-col'; col.dataset.col = s.col; driveList.appendChild(col); }
+    col.insertAdjacentHTML('beforeend', `<h4 class="drive-group">${s.group}</h4>`);
+    curList = document.createElement('ol'); col.appendChild(curList); return;
   }
   const html = s.opt ? `<div class="pin" style="background:#fff;color:${s.color};border:2px solid ${s.color}">${s.label}</div>`
                      : `<div class="pin" style="background:${s.color}">${s.label}</div>`;
@@ -701,7 +703,7 @@ drive.invalidateSize();
 drive.fitBounds(driveBounds, { padding: [24, 24] });
 
 // ---------- GALLERY: edit this list ----------
-const photos = ["DSCF0084", "DSCF0148", "DSCF0171", "DSCF0187", "DSCF0208", "DSCF0248", "DSCF0258", "DSCF0283", "DSCF0287", "DSCF0302", "DSCF0336", "DSCF0413", "DSCF0427", "DSCF0437", "DSCF0448", "DSCF0465", "DSCF0476", "DSCF0508", "DSCF0532", "DSCF0547", "IMG_0332", "IMG_0438", "IMG_0450", "IMG_0474", "IMG_0505", "IMG_0608", "IMG_0621", "IMG_0634", "IMG_6280", "IMG_6304", "IMG_6439", "IMG_6450", "IMG_6474", "IMG_6496", "IMG_8215"];
+const photos = ["DSCF0084", "DSCF0148", "DSCF0171", "DSCF0187", "DSCF0208", "DSCF0248", "DSCF0258", "DSCF0283", "DSCF0287", "DSCF0302", "DSCF0336", "DSCF0413", "DSCF0427", "DSCF0437", "DSCF0448", "DSCF0465", "DSCF0476", "DSCF0508", "DSCF0532", "DSCF0547", "IMG_0332", "IMG_0438", "IMG_0450", "IMG_0474", "IMG_0505", "IMG_0608", "IMG_0621", "IMG_0634", "IMG_6280", "IMG_6304", "IMG_6352", "IMG_6439", "IMG_6450", "IMG_6474", "IMG_6496", "IMG_8215"];
 const gal = document.getElementById('gallery');
 photos.forEach((p, i) => {
   const d = document.createElement('div');
