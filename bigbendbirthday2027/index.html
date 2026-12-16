@@ -199,7 +199,8 @@ h2 { font-family: var(--h2f); letter-spacing: var(--h2-ls); font-size: var(--h2-
 /* ---------- content blocks ---------- */
 main h3 { font: 800 23px Fraunces, serif; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--ink); margin: 40px 0 12px; scroll-margin-top: 60px; }
 .ideal li { margin-bottom: 8px; padding-left: 4px; }
-.ideal li::marker { font: 900 18px Fraunces, serif; color: var(--adobe); }
+.ideal li::marker { font: 900 18px Fraunces, serif; color: var(--c, var(--adobe)); }
+.ideal a.day { color: var(--c, var(--adobe)); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 mark.todo { background: #f6d77f; color: var(--ink); padding: 0 4px; border-radius: 3px; }
 .hikes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 700px) { .hikes { grid-template-columns: 1fr; } }
@@ -368,11 +369,11 @@ section, .itin, main h3 { scroll-margin-top: 80px; }
   <h3>My Ideal Trip</h3>
   <p class="new-key"><span class="new">Things I have never done before but would be awesome!</span></p>
   <ol class="ideal">
-    <li>Big day hike (<a href="#big-hikes">South Rim or Marufo Vega</a>).</li>
-    <li><span class="new">4-wheel drive Black Gap Road to Mariscal Canyon</span>. I&rsquo;ve never done this before. It might be too intense.</li>
-    <li>Scenic drive and small hikes to Santa Elena Canyon. If anyone has a truck or 4 wheel drive vehicle, we can drive back along Old Maverick Road which is not too rough.</li>
-    <li>If we didn&rsquo;t do Marufo Vega, then do a second lovely day of driving and small hikes to Boquillas Canyon. If someone has a good car, we could <span class="new">go to Ernst Tinaja</span> (another place I&rsquo;ve always wanted to go!). Otherwise, we could <span class="new">attempt the off-trail hike a ranger recommended</span> to get there!</li>
-    <li>Do a lovely day of scenic driving and hiking to Persimmon Gap to hike Dog Canyon and Devil&rsquo;s Den. <span class="new">Try to find the oldest rocks in the park?</span> Stay at Marathon that night to do a star party.</li>
+    <li>Big day hike (<a class="day" href="#big-hikes">South Rim or Marufo Vega</a>).</li>
+    <li style="--c:#7a4e7e"><a class="day" href="#day-mariscal-canyon-rim-trail">4-wheel drive Black Gap Road to Mariscal Canyon</a>. I&rsquo;ve never done this before. It might be too intense.</li>
+    <li style="--c:#2f7d7e">Scenic drive and small hikes to <a class="day" href="#day-santa-elena-canyon">Santa Elena Canyon</a>. If anyone has a truck or 4 wheel drive vehicle, we can drive back along Old Maverick Road which is not too rough.</li>
+    <li style="--c:#b07a1e">If we didn&rsquo;t do Marufo Vega, then do a second lovely day of driving and small hikes to <a class="day" href="#day-boquillas-canyon">Boquillas Canyon</a>. If someone has a good car, we could <span class="new">go to Ernst Tinaja</span> (another place I&rsquo;ve always wanted to go!). Otherwise, we could <span class="new">attempt the off-trail hike a ranger recommended</span> to get there!</li>
+    <li style="--c:#a0482c">Do a lovely day of scenic driving and hiking to <a class="day" href="#day-persimmon-gap">Persimmon Gap</a> to hike Dog Canyon and Devil&rsquo;s Den. <span class="new">Try to find the oldest rocks in the park?</span> Stay at Marathon that night to do a star party.</li>
 </ol>
 
     <h3 id="big-hikes">Options for Big Day Hikes</h3>
